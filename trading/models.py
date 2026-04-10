@@ -7,8 +7,8 @@ from django.db import models
 
 class TradingPair(models.Model):
     symbol = models.CharField(max_length=20, unique=True)
-    base_asset = models.CharField(max_length=10, unique=True)
-    quote_asset = models.CharField(max_length=10, unique=True)
+    base_asset = models.CharField(max_length=10)
+    quote_asset = models.CharField(max_length=10)
     min_qty = models.DecimalField(
         max_digits=18, decimal_places=8, default=Decimal("0.0001")
     )

@@ -29,4 +29,5 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/", api.urls),
     path("pairs/", views.pairs),
+    path("", views.home, name="home"),
 ]
