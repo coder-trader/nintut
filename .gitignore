@@ -15,3 +15,7 @@ wheels/
 # Django
 db.sqlite3
 *.log
+
+
+# fixtures
+fixtures/*.json

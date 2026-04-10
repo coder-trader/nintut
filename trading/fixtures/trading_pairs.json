@@ -1,0 +1,62 @@
+[
+  {
+    "model": "trading.tradingpair",
+    "pk": 1,
+    "fields": {
+      "symbol": "BTCUSDT",
+      "base_asset": "BTC",
+      "quote_asset": "USDT",
+      "min_qty": "0.00010000",
+      "tick_size": "0.01000000",
+      "is_active": true
+    }
+  },
+  {
+    "model": "trading.tradingpair",
+    "pk": 2,
+    "fields": {
+      "symbol": "ETHUSDC",
+      "base_asset": "ETH",
+      "quote_asset": "USDC",
+      "min_qty": "0.00100000",
+      "tick_size": "0.01000000",
+      "is_active": true
+    }
+  },
+  {
+    "model": "trading.tradingpair",
+    "pk": 3,
+    "fields": {
+      "symbol": "SOLDAI",
+      "base_asset": "SOL",
+      "quote_asset": "DAI",
+      "min_qty": "0.01000000",
+      "tick_size": "0.00100000",
+      "is_active": true
+    }
+  },
+  {
+    "model": "trading.tradingpair",
+    "pk": 4,
+    "fields": {
+      "symbol": "ADABUSD",
+      "base_asset": "ADA",
+      "quote_asset": "BUSD",
+      "min_qty": "1.00000000",
+      "tick_size": "0.00010000",
+      "is_active": false
+    }
+  },
+  {
+    "model": "trading.tradingpair",
+    "pk": 5,
+    "fields": {
+      "symbol": "XRPTUSD",
+      "base_asset": "XRP",
+      "quote_asset": "TUSD",
+      "min_qty": "0.10000000",
+      "tick_size": "0.00010000",
+      "is_active": true
+    }
+  }
+]
