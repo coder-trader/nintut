@@ -1,0 +1,54 @@
+{% extends "trading/base.html" %}
+
+{% block title %}Trade{% endblock %}
+
+{% block content %}
+<main class="container" style="max-width: 480px; margin-top: 2rem;">
+  <article x-data="{
+    pair: '{{ pairs.0.symbol }}',
+    price: 10000,
+    quantity: 1
+  }">
+
+    <header>
+      <select x-model="pair" aria-label="Trading pair">
+        {% for pair in pairs %}
+        <option value="{{ pair.symbol }}">{{ pair.symbol }}</option>
+        {% endfor %}
+      </select>
+    </header>
+
+    <p>
+      Price: <strong x-text="price.toLocaleString()"></strong> USDT
+    </p>
+
+    <label>
+      Quantity
+      <input type="number" x-model.number="quantity" min="0.0001" step="0.0001">
+    </label>
+
+    <footer style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+      <button
+        class="contrast"
+        hx-post="/api/trading/orders"
+        hx-vals='js:{"pair_symbol": pair, "side": "BUY", "order_type": "LIMIT", "quantity": quantity, "price": price}'
+        hx-target="#order-result"
+        hx-swap="innerHTML"
+      >
+        BUY
+      </button>
+      <button
+        hx-post="/api/trading/orders"
+        hx-vals='js:{"pair_symbol": pair, "side": "SELL", "order_type": "LIMIT", "quantity": quantity, "price": price}'
+        hx-target="#order-result"
+        hx-swap="innerHTML"
+      >
+        SELL
+      </button>
+    </footer>
+
+  </article>
+
+  <div id="order-result"></div>
+</main>
+{% endblock %}
