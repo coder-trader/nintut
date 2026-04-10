@@ -1,0 +1,42 @@
+{% extends "trading/base.html" %}
+
+{% block title %}Trading Pairs{% endblock %}
+
+{% block content %}
+<h1>Trading Pairs</h1>
+
+<div x-data="{ search: '' }">
+    <input
+        type="text"
+        placeholder="Filter pairs..."
+        x-model="search"
+    >
+
+    <table>
+        <thead>
+            <tr>
+                <th>Symbol</th>
+                <th>Base</th>
+                <th>Quote</th>
+                <th>Min Qty</th>
+                <th>Tick Size</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pair in pairs %}
+            <tr x-show="search === '' || '{{ pair.symbol }}'.toLowerCase().includes(search.toLowerCase())">
+                <td>{{ pair.symbol }}</td>
+                <td>{{ pair.base_asset }}</td>
+                <td>{{ pair.quote_asset }}</td>
+                <td>{{ pair.min_qty }}</td>
+                <td>{{ pair.tick_size }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No active trading pairs.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
