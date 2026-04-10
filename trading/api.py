@@ -9,10 +9,12 @@ from .services import OrderService
 public_router = Router()
 private_router = Router(auth=django_auth)
 
-#─ Trading Pair Endpoints ───────────────────────────
+
+# ─ Trading Pair Endpoints ───────────────────────────
 @public_router.get("/pairs", response=List[TradingPairSchema])
 def list_trading_pairs(request):
     return TradingPair.objects.filter(is_active=True)
+
 
 @private_router.post("/orders", response={201: OrderOutSchema, 400: ErrorSchema})
 def create_order(request, payload: OrderCreateSchema):

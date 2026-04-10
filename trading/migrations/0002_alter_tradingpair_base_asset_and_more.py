@@ -4,20 +4,19 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('trading', '0001_initial'),
+        ("trading", "0001_initial"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='tradingpair',
-            name='base_asset',
+            model_name="tradingpair",
+            name="base_asset",
             field=models.CharField(max_length=10),
         ),
         migrations.AlterField(
-            model_name='tradingpair',
-            name='quote_asset',
+            model_name="tradingpair",
+            name="quote_asset",
             field=models.CharField(max_length=10),
         ),
     ]

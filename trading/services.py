@@ -2,14 +2,16 @@ from decimal import Decimal
 from uuid import UUID
 
 from django.db import transaction
-from .models import TradingPair, Order
+from .models import TradingPair, Order, Portfolio
+
 
 class OrderService:
-
     @staticmethod
     @transaction.atomic
-    def place_order(user,pair_symbol:str,side:str,price:Decimal,quantity:Decimal):
-        pair  = TradingPair.objects.get(symbol=pair_symbol)
+    def place_order(
+        user, pair_symbol: str, side: str, price: Decimal, quantity: Decimal
+    ):
+        pair = TradingPair.objects.get(symbol=pair_symbol)
         if quantity < pair.min_qty:
             raise ValueError("Minimum quantity is {}".format(pair.min_qty))
 
@@ -26,8 +28,9 @@ class OrderService:
 
         # Check & lock balance atomically
         portfolio, _ = Portfolio.objects.select_for_update().get_or_create(
-            user=user, asset=asset,
-            defaults={"balance": Decimal("0"), "locked": Decimal("0")}
+            user=user,
+            asset=asset,
+            defaults={"balance": Decimal("0"), "locked": Decimal("0")},
         )
 
         if portfolio.available < lock_amount:
@@ -45,7 +48,7 @@ class OrderService:
             user=user,
             pair=pair,
             side=side,
-            order_type=order_type,
+            order_type="LIMIT" if price else "MARKET",
             quantity=quantity,
             price=price,
         )
@@ -56,22 +59,14 @@ class OrderService:
     @transaction.atomic
     def cancel_order(user, order_id: UUID):
         """Cancel a pending order, release locked funds."""
-        order = Order.objects.select_for_update().get(
-            id=order_id, user=user
-        )
+        order = Order.objects.select_for_update().get(id=order_id, user=user)
 
         if order.status != Order.Status.PENDING:
             raise ValueError("Only PENDING orders can be canceled")
 
         # Release locked funds
-        asset = (
-            order.pair.quote_asset
-            if order.side == "BUY"
-            else order.pair.base_asset
-        )
-        portfolio = Portfolio.objects.select_for_update().get(
-            user=user, asset=asset
-        )
+        asset = order.pair.quote_asset if order.side == "BUY" else order.pair.base_asset
+        portfolio = Portfolio.objects.select_for_update().get(user=user, asset=asset)
 
         remaining = order.quantity - order.filled_qty
         if order.side == "BUY" and order.price:
